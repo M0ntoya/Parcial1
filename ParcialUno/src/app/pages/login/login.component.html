@@ -1,1 +1,36 @@
-<p>login works!</p>
+<div class="container vh-100 d-flex align-items-center justify-content-center">
+  <div class="w-100" style="max-width:480px;">
+    <!-- Barra superior -->
+    <div class="bg-primary text-white py-3 rounded-top text-center">
+      <h4 class="mb-0">Información de acceso</h4>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <!-- Usuario -->
+          <div class="mb-3 position-relative">
+            <label class="form-label">Nombre de usuario</label>
+            <input type="text" formControlName="username" class="form-control" />
+            <div *ngIf="submitted && f.username.errors" class="mt-1 text-end text-danger small">
+              El valor de usuario no puede estar vacío.
+            </div>
+          </div>
+
+          <!-- Clave -->
+          <div class="mb-3 position-relative">
+            <label class="form-label">Clave de acceso</label>
+            <input type="password" formControlName="password" class="form-control" />
+            <div *ngIf="submitted && f.password.errors" class="mt-1 text-end text-danger small">
+              El valor de clave no puede estar vacío.
+            </div>
+          </div>
+
+          <div class="d-grid">
+            <button class="btn btn-primary" type="submit">Ingresar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

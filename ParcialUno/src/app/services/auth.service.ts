@@ -1,10 +1,7 @@
 import { Injectable } from '@angular/core';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class AuthService {
-
   private username = '';
 
   setUsername(name: string) {
@@ -14,10 +11,4 @@ export class AuthService {
   getUsername(): string {
     return this.username;
   }
-
-  clear() {
-    this.username = '';
-  }
-
-  constructor() { }
 }
