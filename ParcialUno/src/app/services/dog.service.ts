@@ -1,40 +1,29 @@
 import { Injectable } from '@angular/core';
 
-export interface Dog {
-  id: number;
-  name: string;
-  image: string;
-  lifeExpectancy: string;
-  description: string;
-}
-
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root'
+})
 export class DogService {
-  private dogs: Dog[] = [
-    {
-      id: 1,
-      name: 'Labrador Retriever',
-      image: 'https://placedog.net/400/250?id=1',
-      lifeExpectancy: '10-12 años',
-      description: 'Perro amigable, activo y buen compañero familiar.'
-    },
-    {
-      id: 2,
-      name: 'Pastor Alemán',
-      image: 'https://placedog.net/400/250?id=2',
-      lifeExpectancy: '9-13 años',
-      description: 'Inteligente, guardián y muy entrenable.'
-    },
-    {
-      id: 3,
-      name: 'Golden Retriever',
-      image: 'https://placedog.net/400/250?id=3',
-      lifeExpectancy: '10-12 años',
-      description: 'Cariñoso y excelente perro de familia.'
-    }
-  ];
-
-  getAll() {
-    return [...this.dogs];
+  getDogs() {
+    return [
+      {
+        nombre: 'Firulais',
+        raza: 'Labrador',
+        edad: 3,
+        imagen: 'https://images.dog.ceo/breeds/labrador/n02099712_4530.jpg',
+      },
+      {
+        nombre: 'Max',
+        raza: 'Bulldog',
+        edad: 5,
+        imagen: 'https://images.dog.ceo/breeds/bulldog/n02096585_1042.jpg',
+      },
+      {
+        nombre: 'Luna',
+        raza: 'Poodle',
+        edad: 2,
+        imagen: 'https://images.dog.ceo/breeds/poodle/n02113799_6270.jpg',
+      },
+    ];
   }
 }

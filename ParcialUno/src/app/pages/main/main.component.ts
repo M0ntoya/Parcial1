@@ -1,29 +1,50 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AuthService } from '../../services/auth.service';
-import { DogService, Dog } from '../../services/dog.service';
+
+interface Dog {
+  name: string;
+  image: string;
+  lifeExpectancy: string;
+  description: string;
+}
 
 @Component({
   selector: 'app-main',
   standalone: true,
   imports: [CommonModule],
   templateUrl: './main.component.html',
-  styleUrls: ['./main.component.scss']
 })
-export class MainComponent implements OnInit {
-  username = '';
-  dogs: Dog[] = [];
-  selectedDog!: Dog | null;
+export class MainComponent {
+  @Input() dogs: Dog[] = [
+    {
+      name: 'Golden Retriever',
+      image:
+        'https://cdn.pixabay.com/photo/2016/02/19/10/00/golden-retriever-1209979_1280.jpg',
+      lifeExpectancy: '10 – 12 años',
+      description: 'Perro amigable, leal y excelente compañero familiar.',
+    },
+    {
+      name: 'Husky Siberiano',
+      image:
+        'https://cdn.pixabay.com/photo/2016/02/19/11/53/husky-1209974_1280.jpg',
+      lifeExpectancy: '12 – 15 años',
+      description: 'Raza resistente, energética y muy sociable.',
+    },
+    {
+      name: 'Pug',
+      image:
+        'https://cdn.pixabay.com/photo/2016/02/19/10/00/pug-1209971_1280.jpg',
+      lifeExpectancy: '13 – 15 años',
+      description: 'Pequeño, juguetón y de carácter afectuoso.',
+    },
+  ];
 
-  constructor(private auth: AuthService, private dogService: DogService) {}
+  @Output() dogSelected = new EventEmitter<Dog>();
 
-  ngOnInit() {
-    this.username = this.auth.getUsername() || 'Usuario';
-    this.dogs = this.dogService.getAll();
-    this.selectedDog = this.dogs[0];
-  }
+  selectedDog: Dog | null = null;
 
-  selectDog(d: Dog) {
-    this.selectedDog = d;
+  selectDog(dog: Dog) {
+    this.selectedDog = dog;
+    this.dogSelected.emit(dog);
   }
 }

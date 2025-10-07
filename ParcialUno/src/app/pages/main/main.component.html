@@ -1,42 +1,65 @@
-<div class="container-fluid p-0">
-  <!-- Barra superior -->
-  <div class="bg-primary text-white py-2">
-    <div class="container">
-      <strong>Hola: </strong>{{ username }}
-    </div>
-  </div>
-
-  <div class="container py-4">
-    <div class="row">
-      <!-- Lista de perros -->
-      <div class="col-md-4">
-        <div *ngFor="let dog of dogs" class="card mb-3"
-             [class.border-primary]="selectedDog?.id === dog.id"
-             (click)="selectDog(dog)" style="cursor:pointer;">
-          <img [src]="dog.image" class="img-fluid rounded-circle perro-img" alt="{{dog.name}}">
-          <div class="card-body p-2">
-            <h6 class="card-title mb-0">{{ dog.name }}</h6>
-          </div>
-        </div>
-      </div>
-
-      <!-- Detalle -->
-      <div class="col-md-8 d-grid align-items-center" *ngIf="selectedDog">
-        <div class="card">
-          <div class="row g-0">
-            <div class="col-md-5">
-              <img [src]="selectedDog.image" class="img-fluid rounded-start" alt="{{selectedDog.name}}">
+<div class="container mt-4">
+  <div class="row">
+    <!-- Lista de perros -->
+    <div class="col-md-4">
+      <div class="row">
+        @for (dog of dogs; track dog.name) {
+          <div class="col-12 mb-3">
+            <div
+              class="card shadow-sm text-center"
+              role="button"
+              (click)="selectDog(dog)"
+            >
+              <div class="card-body">
+                <img
+                  [src]="dog.image"
+                  alt="{{ dog.name }}"
+                  class="img-fluid rounded-circle border border-3 border-secondary mb-3"
+                  style="width: 100px; height: 100px; object-fit: cover;"
+                />
+                <h5 class="card-title mb-0">{{ dog.name }}</h5>
+              </div>
             </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Detalle del perro seleccionado -->
+    @if (selectedDog) {
+      <div class="col-md-8">
+        <div class="card shadow-sm">
+          <div class="row g-0">
+            <!-- Imagen -->
+            <div
+              class="col-md-5 d-flex align-items-center justify-content-center p-3"
+            >
+              <img
+                [src]="selectedDog.image"
+                class="img-fluid rounded-circle border border-4 border-light"
+                alt="{{ selectedDog.name }}"
+                style="width: 180px; height: 180px; object-fit: cover;"
+              />
+            </div>
+
+            <!-- Información centrada -->
             <div class="col-md-7 d-flex align-items-center">
               <div class="card-body text-center w-100">
                 <h4 class="card-title mb-3">{{ selectedDog.name }}</h4>
-                <p><strong>Esperanza de vida:</strong> {{ selectedDog.lifeExpectancy }}</p>
-                <p>{{ selectedDog.description }}</p>
+                <p class="mb-1">
+                  <strong>Esperanza de vida:</strong>
+                  {{ selectedDog.lifeExpectancy }}
+                </p>
+                <p class="text-muted mb-0">{{ selectedDog.description }}</p>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    } @else {
+      <div class="col-md-8 text-center mt-5">
+        <p class="text-muted">Selecciona una raza para ver los detalles 🐾</p>
+      </div>
+    }
   </div>
 </div>
